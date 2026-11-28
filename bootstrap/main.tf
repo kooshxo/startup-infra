@@ -1,31 +1,31 @@
-terraform { 
-	required_version = ">= 1.15.0"
+terraform {
+  required_version = ">= 1.15.0"
 
-	required_providers {
-		aws = {
-			source = "hashicorp/aws"
-			version = ">= 5.0"
-		}
-	}
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
+  }
 }
 
 
 provider "aws" {
-	region = var.aws_region
+  region = var.aws_region
 }
 
 resource "aws_s3_bucket" "terraform_state" {
-	bucket = var.state_bucket_name
+  bucket = var.state_bucket_name
 
-#	lifecycle {
-#		prevent_destroy = true
-#	}
+  #	lifecycle {
+  #		prevent_destroy = true
+  #	}
 
-	tags = {
-		Project = "startup-infra"
-		Managedby = "terraform"
-		Environment = "shared"
-	}
+  tags = {
+    Project     = "startup-infra"
+    Managedby   = "terraform"
+    Environment = "shared"
+  }
 }
 
 
@@ -90,7 +90,9 @@ resource "aws_iam_role" "github_actions_terraform" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:${var.github_org}/${var.github_repo}:*"
+            # GitHub uses immutable owner/repository IDs in the subject for
+            # repositories created after 2026-07-15.
+            "token.actions.githubusercontent.com:sub" = "repo:${var.github_org}@${var.github_org_id}/${var.github_repo}@${var.github_repo_id}:*"
           }
         }
       }
@@ -123,7 +125,7 @@ resource "aws_iam_role_policy" "terraform_permissions" {
           aws_s3_bucket.terraform_state.arn,
           "${aws_s3_bucket.terraform_state.arn}/*"
         ]
-      },      {
+        }, {
         Sid    = "VPCManagement"
         Effect = "Allow"
         Action = [

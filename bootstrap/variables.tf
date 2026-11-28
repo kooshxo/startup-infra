@@ -12,10 +12,23 @@ variable "state_bucket_name" {
 variable "github_org" {
   description = "GitHub organization or username that owns the repository"
   type        = string
+  default     = "kooshxo"
+}
+
+variable "github_org_id" {
+  description = "Immutable GitHub owner ID used in OIDC subject claims"
+  type        = string
+  default     = "146757398"
 }
 
 variable "github_repo" {
   description = "GitHub repository name (e.g., startup-infra)"
   type        = string
   default     = "startup-infra"
+}
+
+variable "github_repo_id" {
+  description = "Immutable GitHub repository ID used in OIDC subject claims"
+  type        = string
+  default     = "1473974712"
 }
