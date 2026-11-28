@@ -12,6 +12,7 @@ variable "state_bucket_name" {
 variable "github_org" {
   description = "GitHub organization or username that owns the repository"
   type        = string
+	default = "kooshxo"
 }
 
 variable "github_repo" {

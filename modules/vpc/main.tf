@@ -1,4 +1,4 @@
-# VPC module - managed by startup-infra GitOps pipeline
+# VPC module - managed by startupinfra GitOps pipeline
 
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
